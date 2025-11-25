@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Rubik's Cube</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Import Three.js from CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+    <script>
+        window.onerror = function (msg, url, line, col, error) {
+            const div = document.createElement('div');
+            div.style.position = 'absolute';
+            div.style.top = '0';
+            div.style.left = '0';
+            div.style.width = '100%';
+            div.style.background = 'rgba(255, 0, 0, 0.8)';
+            div.style.color = 'white';
+            div.style.padding = '10px';
+            div.style.zIndex = '9999';
+            div.textContent = 'Error: ' + msg + ' at ' + line + ':' + col;
+            document.body.appendChild(div);
+            console.error('Global Error:', error);
+            return false;
+        };
+    </script>
+</head>
+
+<body>
+    <div id="game-container">
+        <canvas id="gl-canvas"></canvas>
+
+        <!-- UI Overlay -->
+        <div id="ui-layer">
+            <!-- Start Screen -->
+            <div id="start-screen" class="screen active">
+                <h1 class="neon-text">NEON CUBE</h1>
+                <p class="subtitle">SOLVE THE PUZZLE</p>
+                <button id="play-btn" class="neon-btn">PLAY</button>
+            </div>
+
+            <!-- HUD (Heads Up Display) -->
+            <div id="hud" class="hidden">
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="label">DURABILITY</span>
+                        <div class="bar-container">
+                            <div id="durability-bar" class="bar-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">MOVES</span>
+                        <span id="move-count" class="value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">TIME</span>
+                        <span id="timer" class="value">00:00</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">REWINDS</span>
+                        <span id="rewind-count" class="value">1</span>
+                    </div>
+                </div>
+
+                <div class="controls-bottom">
+                    <button id="scramble-btn" class="control-btn">SCRAMBLE</button>
+                    <button id="undo-btn" class="control-btn">UNDO</button>
+                    <button id="hint-btn" class="control-btn">HINT</button>
+                    <button id="restart-btn" class="control-btn">RESTART</button>
+                </div>
+
+                <div id="message-area" class="message-area"></div>
+            </div>
+
+            <!-- Victory Screen -->
+            <div id="victory-screen" class="screen hidden">
+                <h1 class="neon-text success">SOLVED!</h1>
+                <div class="final-stats">
+                    <p>TIME: <span id="final-time">00:00</span></p>
+                    <p>MOVES: <span id="final-moves">0</span></p>
+                </div>
+                <button id="play-again-btn" class="neon-btn">PLAY AGAIN</button>
+            </div>
+
+            <!-- Defeat Screen -->
+            <div id="defeat-screen" class="screen hidden">
+                <h1 class="neon-text danger">CRITICAL FAILURE</h1>
+                <p>CUBE DESTROYED</p>
+                <button id="retry-btn" class="neon-btn">RETRY</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
